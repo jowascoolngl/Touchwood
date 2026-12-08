@@ -1,0 +1,1728 @@
+SOFTWARE DEVELOPMENT LAB – COMPLETE PROGRAM ANSWERS
+Questions 1–10 from the supplied question paper
+Based on: II-II SDC Lab Manual, with complete runnable versions where the manual is incomplete.
+============================================================
+
+IMPORTANT NOTES
+1. Q1, Q2 and Q3 are parts of one shopping-cart website. Keep the files in the same folder.
+2. Q4 adds JavaScript validation to the registration/login forms.
+3. Q5 uses MySQL + JDBC. Change database username/password to match your PC.
+4. Q6 contains both an internal DTD and an external XSD validation example.
+5. Q7 demonstrates both Django HTTP sessions and cookies.
+6. Q8 uses Node.js built-in modules.
+7. Q9 uses React Router. The code below uses the current Routes/Route syntax.
+8. Q10 uses React, Axios and Chart.js. OpenWeatherMap current weather is available on the standard current-weather API. Historical weather access may require an eligible One Call API subscription/API key. The code clearly separates current weather from historical timeline requests.
+9. Replace placeholders such as YOUR_API_KEY and database passwords before running.
+10. Do not publish API keys or database passwords in public repositories.
+
+============================================================
+Q.NO.1
+BUILD A RESPONSIVE SHOPPING CART WEB APPLICATION WITH REGISTRATION
+FILES: index.html and login.html
+============================================================
+
+AIM:
+To create the home page and login page of a responsive online e-book shopping website using HTML and CSS.
+
+FOLDER STRUCTURE:
+shopping-cart/
+    index.html
+    login.html
+    registration.html
+    cart.html
+    style.css
+
+-------------------- FILE: index.html --------------------
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - FBS E-Books</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrapper">
+    <header class="site-header">
+        <div class="logo">FBS</div>
+        <h1>FBS - WORLD BEST ONLINE EBOOKS WEBSITE</h1>
+    </header>
+
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="registration.html">Registration</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar"></aside>
+        <main class="content">
+            <h2>Welcome to FBS e-Book's Website</h2>
+            <p>
+                Shopping at <strong>FBS</strong> can be both fun and economical.
+                Shop with us during this special discount season and save up to
+                <strong>90%</strong> on your purchases.
+            </p>
+            <h3>Featured Books</h3>
+            <div class="book-grid">
+                <div class="book-card">
+                    <h3>Java Programming</h3>
+                    <p>Price: Rs. 2300/-</p>
+                </div>
+                <div class="book-card">
+                    <h3>Web Technologies</h3>
+                    <p>Price: Rs. 3000/-</p>
+                </div>
+            </div>
+        </main>
+        <aside class="sidebar"></aside>
+    </div>
+
+    <footer>(C) 2024 All rights reserved by FBS E-Books</footer>
+</div>
+</body>
+</html>
+
+-------------------- FILE: login.html --------------------
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FBS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrapper">
+    <header class="site-header">
+        <div class="logo">FBS</div>
+        <h1>FBS - WORLD BEST ONLINE EBOOKS WEBSITE</h1>
+    </header>
+
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="registration.html">Registration</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar"></aside>
+        <main class="content">
+            <h2>Login Details</h2>
+            <form name="loginForm" onsubmit="return loginCheck()">
+                <label for="loginUser">User Name:</label>
+                <input type="text" id="loginUser" name="username">
+
+                <label for="loginPass">Password:</label>
+                <input type="password" id="loginPass" name="password">
+
+                <div class="button-row">
+                    <button type="submit">SUBMIT</button>
+                    <button type="reset" class="secondary">RESET</button>
+                </div>
+            </form>
+        </main>
+        <aside class="sidebar"></aside>
+    </div>
+
+    <footer>(C) 2024 All rights reserved by FBS E-Books</footer>
+</div>
+
+<script>
+function loginCheck() {
+    const username = document.getElementById("loginUser").value.trim();
+    const password = document.getElementById("loginPass").value;
+
+    if (username === "") {
+        alert("Please enter User Name");
+        return false;
+    }
+    if (password === "") {
+        alert("Please enter Password");
+        return false;
+    }
+    alert("Login form validated successfully");
+    return false; // Demo only; connect to a server for real authentication.
+}
+</script>
+</body>
+</html>
+
+============================================================
+Q.NO.2
+CREATE THE REGISTRATION PAGE
+FILE: registration.html
+============================================================
+
+AIM:
+To create a registration form that accepts user details such as name, password,
+email, phone number, gender, known languages and address.
+
+-------------------- FILE: registration.html --------------------
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration - FBS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrapper">
+    <header class="site-header">
+        <div class="logo">FBS</div>
+        <h1>FBS - WORLD BEST ONLINE EBOOKS WEBSITE</h1>
+    </header>
+
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="registration.html">Registration</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar"></aside>
+        <main class="content">
+            <h2>Registration Form</h2>
+
+            <form name="registrationForm" id="registrationForm"
+                  onsubmit="return validateRegistration()">
+
+                <label for="username">Name: *</label>
+                <input type="text" id="username" name="username">
+
+                <label for="password">Password: *</label>
+                <input type="password" id="password" name="password">
+
+                <label for="email">Email ID: *</label>
+                <input type="text" id="email" name="email">
+
+                <label for="phno">Phone Number: *</label>
+                <input type="text" id="phno" name="phno">
+
+                <span class="field-title">Gender: *</span>
+                <div class="inline-options">
+                    <label><input type="radio" name="gen" value="Male"> Male</label>
+                    <label><input type="radio" name="gen" value="Female"> Female</label>
+                </div>
+
+                <span class="field-title">Language Known: *</span>
+                <div class="inline-options vertical">
+                    <label><input type="checkbox" name="lang" value="English"> English</label>
+                    <label><input type="checkbox" name="lang" value="Telugu"> Telugu</label>
+                    <label><input type="checkbox" name="lang" value="Hindi"> Hindi</label>
+                    <label><input type="checkbox" name="lang" value="Tamil"> Tamil</label>
+                </div>
+
+                <label for="address">Address: *</label>
+                <textarea id="address" name="address" rows="4"></textarea>
+
+                <div class="button-row">
+                    <button type="submit">SUBMIT</button>
+                    <button type="reset" class="secondary">RESET</button>
+                </div>
+                <p class="mandatory">* Fields are mandatory</p>
+            </form>
+        </main>
+        <aside class="sidebar"></aside>
+    </div>
+
+    <footer>(C) 2024 All rights reserved by FBS E-Books</footer>
+</div>
+<script src="validation.js"></script>
+</body>
+</html>
+
+============================================================
+Q.NO.3
+CREATE CART PAGE AND CSS STYLING
+FILES: cart.html and style.css
+============================================================
+
+AIM:
+To display the books selected by the customer, their price, quantity and total
+amount. CSS Flexbox and Grid are used to make the website responsive.
+
+-------------------- FILE: cart.html --------------------
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - FBS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrapper">
+    <header class="site-header">
+        <div class="logo">FBS</div>
+        <h1>FBS - WORLD BEST ONLINE EBOOKS WEBSITE</h1>
+    </header>
+
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <a href="registration.html">Registration</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar"></aside>
+        <main class="content">
+            <h2>Shopping Cart</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Book Name</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Amount</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>Java Programming</td>
+                        <td>Rs. 2300/-</td>
+                        <td>2</td>
+                        <td>Rs. 4600/-</td>
+                    </tr>
+                    <tr>
+                        <td>Web Technologies</td>
+                        <td>Rs. 3000/-</td>
+                        <td>1</td>
+                        <td>Rs. 3000/-</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="2">Total Amount</td>
+                        <td>3</td>
+                        <td>Rs. 7600/-</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+        <aside class="sidebar"></aside>
+    </div>
+
+    <footer>(C) 2024 All rights reserved by FBS E-Books</footer>
+</div>
+</body>
+</html>
+
+-------------------- FILE: style.css --------------------
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 16px;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+}
+
+.wrapper {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.site-header {
+    min-height: 100px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: #000d57;
+    color: white;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.site-header h1 {
+    font-size: clamp(18px, 3vw, 28px);
+}
+
+.logo {
+    width: 75px;
+    height: 75px;
+    display: grid;
+    place-items: center;
+    background: #00b84a;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    border-radius: 12px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px;
+    background: white;
+    border-radius: 8px;
+}
+
+.navbar a {
+    color: #000d57;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 8px 14px;
+}
+
+.navbar a:hover {
+    background: #e7eaff;
+    border-radius: 5px;
+}
+
+.layout {
+    display: flex;
+    gap: 12px;
+    min-height: 420px;
+}
+
+.sidebar {
+    flex: 1;
+    background: white;
+    border-radius: 8px;
+}
+
+.content {
+    flex: 8;
+    min-width: 0;
+    padding: 24px;
+    background: #efefef;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.content form {
+    max-width: 480px;
+    margin: auto;
+    text-align: left;
+}
+
+.content input:not([type="radio"]):not([type="checkbox"]),
+.content textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0 14px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}
+
+.field-title {
+    display: block;
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+.inline-options {
+    display: flex;
+    gap: 18px;
+    margin: 8px 0 16px;
+}
+
+.inline-options.vertical {
+    flex-direction: column;
+    gap: 4px;
+}
+
+.inline-options label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.button-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+button {
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 4px;
+    background: #000d57;
+    color: white;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: #666;
+}
+
+.mandatory {
+    color: red;
+    font-size: 13px;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #000d57;
+    color: white;
+}
+
+.total-row {
+    font-weight: bold;
+    background: #e7eaff;
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+    background: #000d57;
+    color: white;
+    border-radius: 10px;
+}
+
+/* Responsive layout for mobile screens */
+@media (max-width: 700px) {
+    body {
+        padding: 8px;
+    }
+
+    .site-header {
+        flex-direction: column;
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .content {
+        padding: 16px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .inline-options {
+        flex-wrap: wrap;
+    }
+}
+
+============================================================
+Q.NO.4
+JAVASCRIPT CLIENT-SIDE VALIDATION FOR REGISTRATION AND LOGIN
+FILE: validation.js
+============================================================
+
+AIM:
+To validate the user input in the registration and login pages using JavaScript
+before the form is submitted to the server.
+
+-------------------- FILE: validation.js --------------------
+
+function validateRegistration() {
+    const form = document.forms["registrationForm"];
+
+    const username = form["username"].value.trim();
+    const password = form["password"].value;
+    const email = form["email"].value.trim();
+    const phone = form["phno"].value.trim();
+    const address = form["address"].value.trim();
+
+    // Username validation
+    if (username.length === 0) {
+        alert("Please enter User Name");
+        form["username"].focus();
+        return false;
+    }
+    if (username.length < 8) {
+        alert("User Name must contain at least 8 characters");
+        form["username"].focus();
+        return false;
+    }
+
+    // Password validation
+    if (password.length === 0) {
+        alert("Please enter Password");
+        form["password"].focus();
+        return false;
+    }
+    if (password.length < 6) {
+        alert("Password must contain at least 6 characters");
+        form["password"].focus();
+        return false;
+    }
+
+    // Email validation
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+        alert("Please enter a valid Email ID");
+        form["email"].focus();
+        return false;
+    }
+
+    // Phone validation
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("Please enter a valid 10-digit phone number");
+        form["phno"].focus();
+        return false;
+    }
+
+    // Gender validation
+    const genderSelected = form.querySelector('input[name="gen"]:checked');
+    if (!genderSelected) {
+        alert("Please choose a Gender");
+        return false;
+    }
+
+    // Language validation
+    const languages = form.querySelectorAll('input[name="lang"]:checked');
+    if (languages.length === 0) {
+        alert("Please select at least one Language");
+        return false;
+    }
+
+    // Address validation
+    if (address.length === 0) {
+        alert("Please enter Address");
+        form["address"].focus();
+        return false;
+    }
+
+    alert("Registration Successful");
+    return true;
+}
+
+LOGIN VALIDATION:
+The login.html file in Q1 contains loginCheck(). It checks that username and
+password are not empty. The registration form uses validateRegistration().
+
+HOW TO RUN:
+1. Keep index.html, login.html, registration.html, cart.html, style.css and
+   validation.js in one folder.
+2. Open index.html in a browser.
+3. Navigate using the Home, Login, Registration and Cart links.
+4. Submit empty or invalid registration details to see validation alerts.
+
+RESULT:
+Thus, client-side validation is performed successfully using JavaScript.
+
+============================================================
+Q.NO.5
+JAVA STANDALONE APPLICATION USING JDBC TO PERFORM CRUD OPERATIONS
+============================================================
+
+AIM:
+To develop a Java standalone application that connects to a MySQL database and
+performs Create, Read, Update and Delete operations on a student table.
+
+REQUIREMENTS:
+- JDK installed
+- MySQL Server installed and running
+- MySQL Connector/J JAR added to the project classpath
+- Database named labdb
+
+STEP 1: CREATE DATABASE AND TABLE IN MYSQL
+
+CREATE DATABASE labdb;
+USE labdb;
+
+CREATE TABLE student (
+    s_id INT PRIMARY KEY,
+    s_name VARCHAR(100) NOT NULL,
+    s_address VARCHAR(200)
+);
+
+STEP 2: JAVA PROGRAM
+FILE: StudentCRUD.java
+
+import java.sql.*;
+import java.util.Scanner;
+
+public class StudentCRUD {
+
+    // Change these values according to your MySQL setup.
+    static final String URL = "jdbc:mysql://localhost:3306/labdb";
+    static final String USER = "root";
+    static final String PASSWORD = "YOUR_MYSQL_PASSWORD";
+
+    static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(URL, USER, PASSWORD);
+    }
+
+    // CREATE: Insert a new student
+    static void insertStudent(Scanner sc) {
+        String sql = "INSERT INTO student(s_id, s_name, s_address) VALUES (?, ?, ?)";
+
+        try (Connection con = getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            System.out.print("Enter student ID: ");
+            int id = Integer.parseInt(sc.nextLine());
+
+            System.out.print("Enter student name: ");
+            String name = sc.nextLine();
+
+            System.out.print("Enter student address: ");
+            String address = sc.nextLine();
+
+            ps.setInt(1, id);
+            ps.setString(2, name);
+            ps.setString(3, address);
+
+            int rows = ps.executeUpdate();
+            System.out.println(rows + " student record inserted.");
+
+        } catch (SQLException e) {
+            System.out.println("Insert error: " + e.getMessage());
+        }
+    }
+
+    // READ: Display all students
+    static void displayStudents() {
+        String sql = "SELECT * FROM student";
+
+        try (Connection con = getConnection();
+             Statement st = con.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
+
+            System.out.println("\nID\tNAME\t\tADDRESS");
+            System.out.println("------------------------------------------");
+
+            while (rs.next()) {
+                System.out.println(
+                    rs.getInt("s_id") + "\t" +
+                    rs.getString("s_name") + "\t\t" +
+                    rs.getString("s_address")
+                );
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Display error: " + e.getMessage());
+        }
+    }
+
+    // UPDATE: Modify a student record
+    static void updateStudent(Scanner sc) {
+        String sql = "UPDATE student SET s_name=?, s_address=? WHERE s_id=?";
+
+        try (Connection con = getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            System.out.print("Enter student ID to update: ");
+            int id = Integer.parseInt(sc.nextLine());
+
+            System.out.print("Enter new name: ");
+            String name = sc.nextLine();
+
+            System.out.print("Enter new address: ");
+            String address = sc.nextLine();
+
+            ps.setString(1, name);
+            ps.setString(2, address);
+            ps.setInt(3, id);
+
+            int rows = ps.executeUpdate();
+            if (rows > 0)
+                System.out.println("Student record updated successfully.");
+            else
+                System.out.println("Student ID not found.");
+
+        } catch (SQLException e) {
+            System.out.println("Update error: " + e.getMessage());
+        }
+    }
+
+    // DELETE: Remove a student record
+    static void deleteStudent(Scanner sc) {
+        String sql = "DELETE FROM student WHERE s_id=?";
+
+        try (Connection con = getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            System.out.print("Enter student ID to delete: ");
+            int id = Integer.parseInt(sc.nextLine());
+
+            ps.setInt(1, id);
+            int rows = ps.executeUpdate();
+
+            if (rows > 0)
+                System.out.println("Student record deleted successfully.");
+            else
+                System.out.println("Student ID not found.");
+
+        } catch (SQLException e) {
+            System.out.println("Delete error: " + e.getMessage());
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int choice;
+
+        do {
+            System.out.println("\n===== STUDENT DATABASE MENU =====");
+            System.out.println("1. Insert Student");
+            System.out.println("2. Display Students");
+            System.out.println("3. Update Student");
+            System.out.println("4. Delete Student");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+
+            try {
+                choice = Integer.parseInt(sc.nextLine());
+            } catch (NumberFormatException e) {
+                choice = 0;
+            }
+
+            switch (choice) {
+                case 1: insertStudent(sc); break;
+                case 2: displayStudents(); break;
+                case 3: updateStudent(sc); break;
+                case 4: deleteStudent(sc); break;
+                case 5: System.out.println("Exiting program."); break;
+                default: System.out.println("Invalid choice.");
+            }
+        } while (choice != 5);
+
+        sc.close();
+    }
+}
+
+STEP 3: COMPILE AND RUN
+1. Add MySQL Connector/J to the classpath.
+2. Create the labdb database and student table.
+3. Update PASSWORD in StudentCRUD.java.
+4. Compile:
+   javac -cp ".;mysql-connector-j-<version>.jar" StudentCRUD.java
+5. Run:
+   java -cp ".;mysql-connector-j-<version>.jar" StudentCRUD
+
+For Linux/macOS, use colon (:) instead of semicolon (;) in the classpath.
+
+CRUD MEANING:
+- Create: INSERT adds a new record.
+- Read: SELECT retrieves records.
+- Update: UPDATE modifies an existing record.
+- Delete: DELETE removes a record.
+
+JDBC FLOW:
+Java Program -> JDBC Driver -> MySQL Database -> SQL Query -> Result.
+
+RESULT:
+Thus, a Java standalone application was developed and connected to MySQL using
+JDBC to perform CRUD operations on the student table.
+
+============================================================
+Q.NO.6
+CREATE BOOKSTORE XML AND VALIDATE USING DTD AND XSD
+============================================================
+
+AIM:
+To create an XML document for a bookstore and validate it using DTD and XSD.
+
+PART A: XML WITH INTERNAL DTD
+FILE: bookstore-dtd.xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE bookstore [
+    <!ELEMENT bookstore (book+)>
+    <!ELEMENT book (title, author, price)>
+    <!ELEMENT title (#PCDATA)>
+    <!ELEMENT author (#PCDATA)>
+    <!ELEMENT price (#PCDATA)>
+]>
+<bookstore>
+    <book>
+        <title>Introduction to XML</title>
+        <author>John Doe</author>
+        <price>29.99</price>
+    </book>
+    <book>
+        <title>Programming with XML</title>
+        <author>Jane Smith</author>
+        <price>39.99</price>
+    </book>
+</bookstore>
+
+EXPLANATION OF DTD:
+- <!DOCTYPE bookstore [...]> declares the DTD for the bookstore root element.
+- bookstore (book+) means the bookstore must contain one or more book elements.
+- book (title, author, price) specifies the order of child elements.
+- #PCDATA means parsed character data or text.
+- The DTD checks the permitted structure of the XML document.
+
+PART B: XML SCHEMA
+FILE: bookstore.xsd
+
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:element name="bookstore">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="book" minOccurs="1" maxOccurs="unbounded">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="title" type="xs:string"/>
+                            <xs:element name="author" type="xs:string"/>
+                            <xs:element name="price" type="xs:decimal"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
+
+PART C: XML DOCUMENT LINKED TO THE XSD
+FILE: bookstore-xsd.xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<bookstore xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:noNamespaceSchemaLocation="bookstore.xsd">
+    <book>
+        <title>Introduction to XML</title>
+        <author>John Doe</author>
+        <price>29.99</price>
+    </book>
+    <book>
+        <title>Programming with XML</title>
+        <author>Jane Smith</author>
+        <price>39.99</price>
+    </book>
+</bookstore>
+
+VALIDATION STEPS:
+1. Save the XML and XSD files in the same folder.
+2. Open an XML validator that supports DTD or XSD.
+3. For DTD validation, use bookstore-dtd.xml.
+4. For XSD validation, use bookstore-xsd.xml and bookstore.xsd.
+5. Click Validate.
+6. The document is valid if it follows the declared structure and data types.
+
+DTD VS XSD:
+- DTD defines the allowed elements and their order.
+- XSD defines elements, attributes, structure and data types.
+- DTD has limited data-type support.
+- XSD supports data types such as string, integer and decimal.
+- XSD is itself written in XML syntax.
+
+RESULT:
+Thus, a bookstore XML document was created and validated using DTD and XSD.
+
+============================================================
+Q.NO.7
+SESSION TRACKING USING COOKIES AND HTTP SESSION
+============================================================
+
+AIM:
+To maintain user information across multiple HTTP requests using Cookies and
+HTTP Session in Django.
+
+CONCEPT:
+HTTP is stateless. Each request is independent. Session tracking is used to
+remember information about a user between requests.
+- Cookie: Small piece of data stored in the user's browser.
+- HTTP Session: User data stored on the server; the browser generally stores a
+  session ID in a cookie.
+
+DJANGO PROJECT SETUP:
+1. Install Django:
+   pip install django
+2. Create project:
+   django-admin startproject sessionproject
+3. Move into project:
+   cd sessionproject
+4. Create app:
+   python manage.py startapp tracker
+5. Add 'tracker' to INSTALLED_APPS in settings.py.
+6. Create a templates folder inside tracker.
+
+-------------------- FILE: tracker/views.py --------------------
+
+from django.shortcuts import render
+from datetime import datetime, timedelta
+
+# HTTP SESSION: store a value on the server
+def setsession(request):
+    request.session['name'] = 'Student'
+    return render(request, 'setsession.html')
+
+def getsession(request):
+    name = request.session.get('name', 'No session value found')
+    return render(request, 'getsession.html', {'name': name})
+
+def delsession(request):
+    request.session.flush()
+    return render(request, 'delsession.html')
+
+
+# COOKIE: store a value in the browser
+def setcookie(request):
+    response = render(request, 'setcookie.html')
+    response.set_cookie(
+        'name',
+        'Student',
+        expires=datetime.utcnow() + timedelta(days=2),
+        httponly=True,
+        samesite='Lax'
+    )
+    return response
+
+def getcookie(request):
+    name = request.COOKIES.get('name', 'No cookie found')
+    return render(request, 'getcookie.html', {'name': name})
+
+def delcookie(request):
+    response = render(request, 'delcookie.html')
+    response.delete_cookie('name')
+    return response
+
+-------------------- FILE: sessionproject/urls.py --------------------
+
+from django.contrib import admin
+from django.urls import path
+from tracker import views
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+
+    path('set-session/', views.setsession),
+    path('get-session/', views.getsession),
+    path('delete-session/', views.delsession),
+
+    path('set-cookie/', views.setcookie),
+    path('get-cookie/', views.getcookie),
+    path('delete-cookie/', views.delcookie),
+]
+
+-------------------- TEMPLATE FILES --------------------
+
+Create these files inside tracker/templates/
+
+FILE: setsession.html
+<!DOCTYPE html>
+<html>
+<head><title>Set Session</title></head>
+<body>
+    <h2>Session value has been stored.</h2>
+    <a href="/get-session/">View Session</a>
+</body>
+</html>
+
+FILE: getsession.html
+<!DOCTYPE html>
+<html>
+<head><title>Get Session</title></head>
+<body>
+    <h2>Session value: {{ name }}</h2>
+</body>
+</html>
+
+FILE: delsession.html
+<!DOCTYPE html>
+<html>
+<head><title>Delete Session</title></head>
+<body>
+    <h2>Session deleted successfully.</h2>
+</body>
+</html>
+
+FILE: setcookie.html
+<!DOCTYPE html>
+<html>
+<head><title>Set Cookie</title></head>
+<body>
+    <h2>Cookie has been set.</h2>
+    <a href="/get-cookie/">View Cookie</a>
+</body>
+</html>
+
+FILE: getcookie.html
+<!DOCTYPE html>
+<html>
+<head><title>Get Cookie</title></head>
+<body>
+    <h2>Cookie value: {{ name }}</h2>
+</body>
+</html>
+
+FILE: delcookie.html
+<!DOCTYPE html>
+<html>
+<head><title>Delete Cookie</title></head>
+<body>
+    <h2>Cookie deleted successfully.</h2>
+</body>
+</html>
+
+RUN:
+python manage.py migrate
+python manage.py runserver
+
+TEST IN BROWSER:
+- http://127.0.0.1:8000/set-session/
+- http://127.0.0.1:8000/get-session/
+- http://127.0.0.1:8000/delete-session/
+- http://127.0.0.1:8000/set-cookie/
+- http://127.0.0.1:8000/get-cookie/
+- http://127.0.0.1:8000/delete-cookie/
+
+RESULT:
+Thus, session tracking was demonstrated using Django HTTP Sessions and Cookies.
+
+============================================================
+Q.NO.8
+CREATE A CUSTOM SERVER USING NODE.JS HTTP, OS, PATH AND EVENTS MODULES
+============================================================
+
+AIM:
+To create a custom HTTP server using Node.js and explore the OS, Path and Events
+modules.
+
+REQUIREMENTS:
+- Install Node.js.
+- Verify installation using:
+  node -v
+  npm -v
+
+-------------------- FILE: server.js --------------------
+
+const http = require('http');
+const os = require('os');
+const path = require('path');
+const EventEmitter = require('events');
+
+// Create a custom event emitter
+class MyEmitter extends EventEmitter {}
+const myEmitter = new MyEmitter();
+
+myEmitter.on('customEvent', (message) => {
+    console.log('Custom Event Occurred:', message);
+});
+
+// Create HTTP server
+const server = http.createServer((req, res) => {
+    res.writeHead(200, { 'Content-Type': 'text/html' });
+
+    res.end(`
+        <html>
+        <head><title>Node Custom Server</title></head>
+        <body>
+            <h1>Hello, this is your custom Node.js server!</h1>
+            <p>Server is running successfully.</p>
+        </body>
+        </html>
+    `);
+});
+
+// OS module
+console.log('Operating System:', os.platform());
+console.log('CPU Architecture:', os.arch());
+console.log('Free Memory:', os.freemem());
+console.log('Total Memory:', os.totalmem());
+
+// Path module
+const filePath = path.join(__dirname, 'files', 'sample.txt');
+console.log('File Name:', path.basename(filePath));
+console.log('Directory Name:', path.dirname(filePath));
+console.log('File Extension:', path.extname(filePath));
+
+// Events module
+myEmitter.emit('customEvent', 'Node.js event was triggered');
+
+// Start server
+const PORT = 3000;
+server.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}/`);
+});
+
+RUNNING THE PROGRAM:
+1. Create a folder and save the program as server.js.
+2. Open terminal in that folder.
+3. Run:
+   node server.js
+4. Open browser:
+   http://localhost:3000/
+
+OUTPUT:
+- Browser displays "Hello, this is your custom Node.js server!"
+- Terminal displays OS platform, CPU architecture, free memory and total memory.
+- Path module displays file name, directory name and extension.
+- Events module displays the custom event message.
+- Server runs on port 3000.
+
+MODULES:
+- http: Creates an HTTP server and handles requests and responses.
+- os: Provides information about the operating system and hardware.
+- path: Works with file and directory paths.
+- events: Supports event-driven programming using EventEmitter.
+
+RESULT:
+Thus, a custom Node.js HTTP server was created and the OS, Path and Events
+modules were explored successfully.
+
+============================================================
+Q.NO.9
+REACT STUDENT MANAGEMENT SYSTEM WITH REGISTRATION, LOGIN, CONTACT,
+ABOUT PAGES AND ROUTING
+============================================================
+
+AIM:
+To create a React application for student management with Registration, Login,
+Contact and About pages and navigate between them using React Router.
+
+STEP 1: CREATE PROJECT
+
+npx create-react-app student-management
+cd student-management
+npm install react-router-dom
+
+STEP 2: CREATE COMPONENT FILES INSIDE src
+
+-------------------- FILE: src/App.js --------------------
+
+import React from 'react';
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    Link
+} from 'react-router-dom';
+
+import Registration from './Registration';
+import Login from './Login';
+import Contact from './Contact';
+import About from './About';
+
+function App() {
+    return (
+        <BrowserRouter>
+            <div style={{ padding: '20px', fontFamily: 'Arial' }}>
+                <h1>Student Management System</h1>
+
+                <nav style={{ display: 'flex', gap: '20px' }}>
+                    <Link to="/">Login</Link>
+                    <Link to="/registration">Registration</Link>
+                    <Link to="/contact">Contact</Link>
+                    <Link to="/about">About</Link>
+                </nav>
+
+                <hr />
+
+                <Routes>
+                    <Route path="/" element={<Login />} />
+                    <Route path="/registration" element={<Registration />} />
+                    <Route path="/contact" element={<Contact />} />
+                    <Route path="/about" element={<About />} />
+                </Routes>
+            </div>
+        </BrowserRouter>
+    );
+}
+
+export default App;
+
+-------------------- FILE: src/Registration.js --------------------
+
+import React from 'react';
+
+function Registration() {
+    function handleSubmit(e) {
+        e.preventDefault();
+        alert('Registration form submitted');
+    }
+
+    return (
+        <div>
+            <h2>Student Registration</h2>
+            <form onSubmit={handleSubmit}>
+                <label>Name: </label>
+                <input type="text" required />
+                <br /><br />
+
+                <label>Email: </label>
+                <input type="email" required />
+                <br /><br />
+
+                <label>Password: </label>
+                <input type="password" required />
+                <br /><br />
+
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    );
+}
+
+export default Registration;
+
+-------------------- FILE: src/Login.js --------------------
+
+import React from 'react';
+
+function Login() {
+    function handleSubmit(e) {
+        e.preventDefault();
+        alert('Login form submitted');
+    }
+
+    return (
+        <div>
+            <h2>Student Login</h2>
+            <form onSubmit={handleSubmit}>
+                <label>Email: </label>
+                <input type="email" required />
+                <br /><br />
+
+                <label>Password: </label>
+                <input type="password" required />
+                <br /><br />
+
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    );
+}
+
+export default Login;
+
+-------------------- FILE: src/Contact.js --------------------
+
+import React from 'react';
+
+function Contact() {
+    return (
+        <div>
+            <h2>Contact Us</h2>
+            <p>Email: support@studentmanagement.com</p>
+            <p>Phone: 9876543210</p>
+        </div>
+    );
+}
+
+export default Contact;
+
+-------------------- FILE: src/About.js --------------------
+
+import React from 'react';
+
+function About() {
+    return (
+        <div>
+            <h2>About Us</h2>
+            <p>
+                Student Management System is a web application used to manage
+                student-related information and provide basic student services.
+            </p>
+        </div>
+    );
+}
+
+export default About;
+
+STEP 3: RUN THE APPLICATION
+
+npm start
+
+The application opens in the browser. Click the navigation links to move between
+Login, Registration, Contact and About pages.
+
+IMPORTANT:
+This is a front-end demonstration. The forms show a message but do not save
+student records or authenticate users. A backend and database are needed for
+real registration and login.
+
+RESULT:
+Thus, a React student management application was created with four pages and
+routing using React Router.
+
+============================================================
+Q.NO.10
+REACT WEATHER SERVICE USING OPENWEATHERMAP AND CHART.JS
+============================================================
+
+AIM:
+To create a React service that fetches weather information from OpenWeatherMap
+and displays current and historical weather information graphically using Chart.js.
+
+IMPORTANT API NOTE:
+- Current weather can be fetched from the OpenWeatherMap Current Weather API.
+- Historical weather endpoints are subject to OpenWeatherMap API plan and
+  subscription requirements. The historical request below uses One Call API 3.0
+  timemachine endpoint. An API key with access to this endpoint is required.
+- If the key does not have historical access, current weather still works but
+  historical requests may return an authorization error.
+- Never use the sample/manual API key from a lab manual. Generate your own key.
+
+STEP 1: CREATE REACT PROJECT
+
+npx create-react-app weather-chart
+cd weather-chart
+
+STEP 2: INSTALL PACKAGES
+
+npm install axios chart.js react-chartjs-2
+
+STEP 3: CREATE FILE src/Weather.js
+
+-------------------- FILE: src/Weather.js --------------------
+
+import React, { useState } from 'react';
+import axios from 'axios';
+
+import {
+    Chart as ChartJS,
+    CategoryScale,
+    LinearScale,
+    PointElement,
+    LineElement,
+    Title,
+    Tooltip,
+    Legend
+} from 'chart.js';
+
+import { Line } from 'react-chartjs-2';
+
+ChartJS.register(
+    CategoryScale,
+    LinearScale,
+    PointElement,
+    LineElement,
+    Title,
+    Tooltip,
+    Legend
+);
+
+const API_KEY = 'YOUR_OPENWEATHERMAP_API_KEY';
+
+function Weather() {
+    const [city, setCity] = useState('');
+    const [weather, setWeather] = useState(null);
+    const [history, setHistory] = useState([]);
+    const [error, setError] = useState('');
+
+    // Fetch current weather by city name
+    async function getCurrentWeather(e) {
+        e.preventDefault();
+        setError('');
+        setWeather(null);
+        setHistory([]);
+
+        try {
+            const response = await axios.get(
+                'https://api.openweathermap.org/data/2.5/weather',
+                {
+                    params: {
+                        q: city,
+                        appid: API_KEY,
+                        units: 'metric'
+                    }
+                }
+            );
+
+            setWeather(response.data);
+        } catch (err) {
+            setError('Unable to fetch current weather. Check city name and API key.');
+        }
+    }
+
+    // Fetch historical weather for a selected date using One Call API 3.0.
+    // The API key must have access to this endpoint.
+    async function getHistoricalWeather() {
+        if (!weather) {
+            setError('Search for a city first.');
+            return;
+        }
+
+        setError('');
+
+        try {
+            const { lat, lon } = weather.coord;
+
+            // Request daily historical data for the previous five days.
+            const today = Math.floor(Date.now() / 1000);
+            const results = [];
+
+            for (let day = 1; day <= 5; day++) {
+                const timestamp = today - day * 24 * 60 * 60;
+
+                const response = await axios.get(
+                    'https://api.openweathermap.org/data/3.0/onecall/timemachine',
+                    {
+                        params: {
+                            lat: lat,
+                            lon: lon,
+                            dt: timestamp,
+                            appid: API_KEY,
+                            units: 'metric'
+                        }
+                    }
+                );
+
+                const records = response.data.data || [];
+                if (records.length > 0) {
+                    const averageTemp =
+                        records.reduce((sum, item) => sum + item.temp, 0) /
+                        records.length;
+
+                    results.push({
+                        date: new Date(timestamp * 1000).toLocaleDateString(),
+                        temp: Number(averageTemp.toFixed(1))
+                    });
+                }
+            }
+
+            setHistory(results.reverse());
+
+            if (results.length === 0) {
+                setError('No historical weather data was returned.');
+            }
+        } catch (err) {
+            setError(
+                'Historical data could not be fetched. Check One Call API 3.0 access and API key.'
+            );
+        }
+    }
+
+    const chartData = {
+        labels: history.map(item => item.date),
+        datasets: [
+            {
+                label: 'Average Temperature (°C)',
+                data: history.map(item => item.temp),
+                borderWidth: 2,
+                tension: 0.3
+            }
+        ]
+    };
+
+    const chartOptions = {
+        responsive: true,
+        plugins: {
+            legend: { display: true },
+            title: {
+                display: true,
+                text: 'Historical Temperature'
+            }
+        },
+        scales: {
+            y: {
+                title: {
+                    display: true,
+                    text: 'Temperature (°C)'
+                }
+            }
+        }
+    };
+
+    return (
+        <div style={{ maxWidth: '800px', margin: '30px auto', padding: '20px' }}>
+            <h2>Weather Information</h2>
+
+            <form onSubmit={getCurrentWeather}>
+                <input
+                    type="text"
+                    value={city}
+                    onChange={e => setCity(e.target.value)}
+                    placeholder="Enter city name"
+                    required
+                />
+                <button type="submit">Get Current Weather</button>
+            </form>
+
+            {error && <p style={{ color: 'red' }}>{error}</p>}
+
+            {weather && (
+                <div>
+                    <h3>{weather.name}, {weather.sys.country}</h3>
+                    <p>Temperature: {weather.main.temp} °C</p>
+                    <p>Description: {weather.weather[0].description}</p>
+                    <p>Feels Like: {weather.main.feels_like} °C</p>
+                    <p>Humidity: {weather.main.humidity}%</p>
+                    <p>Pressure: {weather.main.pressure} hPa</p>
+                    <p>Wind Speed: {weather.wind.speed} m/s</p>
+
+                    <button onClick={getHistoricalWeather}>
+                        Load Historical Weather
+                    </button>
+                </div>
+            )}
+
+            {history.length > 0 && (
+                <div style={{ marginTop: '30px' }}>
+                    <Line data={chartData} options={chartOptions} />
+                </div>
+            )}
+        </div>
+    );
+}
+
+export default Weather;
+
+STEP 4: UPDATE src/App.js
+
+-------------------- FILE: src/App.js --------------------
+
+import React from 'react';
+import Weather from './Weather';
+
+function App() {
+    return (
+        <div>
+            <h1 style={{ textAlign: 'center' }}>Weather Forecast Application</h1>
+            <Weather />
+        </div>
+    );
+}
+
+export default App;
+
+STEP 5: ADD YOUR API KEY
+1. Create or sign in to an OpenWeatherMap account.
+2. Generate an API key from the API Keys section.
+3. Replace YOUR_OPENWEATHERMAP_API_KEY in Weather.js with your key.
+4. Confirm that the key has access to the historical endpoint used in the code.
+
+STEP 6: RUN
+
+npm start
+
+WORKING:
+1. Enter a city name and click Get Current Weather.
+2. Axios sends a request to OpenWeatherMap.
+3. The response is stored in React state using useState.
+4. Current weather details are displayed.
+5. Click Load Historical Weather.
+6. Historical temperature data is requested for the previous days.
+7. Chart.js displays the returned temperatures as a line graph.
+
+IMPORTANT TECHNICAL POINT:
+The lab manual's React weather example demonstrates Axios, useState and
+useEffect for fetching and displaying current weather. The question paper
+specifically asks for graphical current and historical information using
+Chart.js, so this answer adds chart rendering and a historical-data request.
+Historical API access depends on the OpenWeatherMap plan and key permissions.
+
+RESULT:
+Thus, a React weather application was created using Axios to fetch weather
+information and Chart.js to display historical temperature data graphically.
+
+============================================================
+QUICK VIVA / CONCEPT REVISION
+============================================================
+
+Q1–Q3 HTML AND CSS:
+1. HTML: HyperText Markup Language; structures web pages.
+2. CSS: Cascading Style Sheets; styles web pages.
+3. Flexbox: CSS layout method mainly used for arranging items in one dimension.
+4. Grid: CSS layout method used for rows and columns.
+5. Responsive design: A page adjusts to different screen sizes.
+6. <form>: Collects user input.
+7. <input>: Creates an input field.
+8. <a>: Creates a hyperlink.
+9. <div>: Groups HTML elements.
+10. <table>: Displays tabular data.
+
+Q4 JAVASCRIPT:
+1. Validation: Checking whether user input is correct.
+2. Client-side validation: Validation performed in the browser.
+3. alert(): Displays a message box.
+4. focus(): Moves the cursor to an input field.
+5. isNaN(): Checks whether a value is Not-a-Number.
+6. return false: Stops form submission.
+7. Regular expression: Pattern used to check text formats.
+
+Q5 JDBC:
+1. JDBC: Java Database Connectivity.
+2. DriverManager: Establishes a database connection.
+3. Connection: Represents a connection to the database.
+4. Statement: Executes SQL statements.
+5. PreparedStatement: Executes parameterized SQL safely.
+6. ResultSet: Stores the result of a SELECT query.
+7. executeUpdate(): Executes INSERT, UPDATE and DELETE.
+8. executeQuery(): Executes SELECT.
+9. CRUD: Create, Read, Update and Delete.
+
+Q6 XML:
+1. XML: eXtensible Markup Language.
+2. DTD: Document Type Definition.
+3. XSD: XML Schema Definition.
+4. Well-formed XML: XML that follows correct syntax and has properly nested tags.
+5. Valid XML: XML that is well-formed and follows its DTD or XSD.
+6. #PCDATA: Parsed character data.
+7. Schema: Defines the structure and permitted data of an XML document.
+
+Q7 SESSION TRACKING:
+1. Cookie: Small data stored in the browser.
+2. Session: Server-side storage of user-related data.
+3. HTTP: HyperText Transfer Protocol.
+4. Stateless: HTTP does not automatically remember earlier requests.
+5. Session tracking: Maintaining user information between requests.
+
+Q8 NODE.JS:
+1. Node.js: JavaScript runtime built on the V8 engine.
+2. http: Module used to create HTTP servers.
+3. os: Module used to get operating-system information.
+4. path: Module used to work with file paths.
+5. events: Module used for event-driven programming.
+6. EventEmitter: Class used to handle and emit events.
+7. localhost: Address referring to the local computer.
+
+Q9 REACT:
+1. React: JavaScript library for building user interfaces.
+2. JSX: JavaScript syntax extension used to describe UI.
+3. Component: Reusable part of a React interface.
+4. Props: Data passed from parent component to child component.
+5. State: Data managed inside a component.
+6. React Router: Library used for navigation between pages.
+7. BrowserRouter: Enables browser-based routing.
+8. Link: Navigates between routes without a full page reload.
+
+Q10 WEATHER / CHART.JS:
+1. API: Application Programming Interface.
+2. Axios: Library used to make HTTP requests.
+3. useState: React Hook used to manage component state.
+4. useEffect: React Hook used to perform side effects.
+5. Chart.js: JavaScript library for creating charts.
+6. Line chart: Displays data points connected by lines.
+7. API key: A credential used to identify an application to an API.
+
+============================================================
+END OF ANSWERS
+============================================================
